@@ -1,0 +1,71 @@
+QUARTO (
+    id_quarto PK,
+    nome_identificador,
+    capacidade_maxima,
+    descricao,
+    comodidades
+)
+
+MORADOR (
+    id_morador PK,
+    nome_completo,
+    apelido,
+    curso,
+    ano_ingresso,
+    ano_saida,
+    data_aceitacao,
+    foto_url,
+    status_hierarquia,
+    id_quarto FK,
+    periodo_ingresso,
+    instituicao,
+    cidade_origem
+)
+
+CONTA_ACESSO (
+    id_conta PK,
+    nome_exibicao,
+    email UNIQUE,
+    senha_hash,
+    tipo_conta,
+    conta_aprovada,
+    data_criacao,
+    id_morador FK UNIQUE,
+    id_aprovador FK
+)
+
+EVENTO (
+    id_evento PK,
+    titulo,
+    ano,
+    descricao,
+    tipo,
+    aprovado,
+    id_conta_criador FK,
+    id_morador_moderador FK
+)
+
+PARTICIPACAO_EVENTO (
+    id_morador PK FK,
+    id_evento PK FK
+)
+
+DEPOIMENTO (
+    id_depoimento PK,
+    vinculo,
+    mensagem,
+    data_envio,
+    aprovado,
+    id_conta_autor FK,
+    id_morador_moderador FK
+)
+
+INTERESSADO_VISITA (
+    id_interessado PK,
+    nome_interessado,
+    curso_pretendido,
+    telefone_whatsapp,
+    data_interesse,
+    observacao,
+    id_quarto_desejado FK
+)
